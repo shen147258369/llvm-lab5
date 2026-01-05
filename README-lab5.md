@@ -48,6 +48,7 @@ basicmath OK
 .bolt.org.text           0     2112
 .text                16376     2112
 ```
+![basicmath](basic.png)
 
 ### 2. blowfish 测试
 
@@ -76,6 +77,8 @@ asc OK
 .text                     3292     2240
 .text.injected             128     5532
 ```
+![blowfish](bf.png)
+
 ### 3. lame 测试
 
 ```bash
@@ -106,7 +109,36 @@ lame OK
 .text                     85672    12288
 .text.injected             1096    97960
 ```
+
+![lame1](lame1.png)
+![lame2](lame2.png)
+
 ### 4. typeset 测试
+
+```bash
+cd ~/LLVM/Lab5-test/typeset
+
+chmod +x run_time.sh
+./run_time.sh > original_time.log 2>&1
+
+sed 's|./lout-3.24/lout|./typeset.bolt|g' run_time.sh > run_time_bolt.sh
+chmod +x run_time_bolt.sh
+./run_time_bolt.sh > optimized_time.log 2>&1
+
+echo “before:”
+tail -1 original_time.log
+echo “after:”
+tail -1 optimized_time.log
+```
+得到
+```bash
+“before:”
+Done. Total time: 1167 ms (~1 s)
+“after:”
+Done. Total time: 1163 ms (~1 s)
+```
+![ty1](ty1.png)
+
 
 ```bash
 cd ~/LLVM/Lab5-test/typeset
@@ -137,28 +169,10 @@ size -A typeset.bolt | grep text
 .text                    374212    25024
 .text.injected            13624   399236
 ```
-```bash
-cd ~/LLVM/Lab5-test/typeset
 
-chmod +x run_time.sh
-./run_time.sh > original_time.log 2>&1
+![ty2](ty2.png)
 
-sed 's|./lout-3.24/lout|./typeset.bolt|g' run_time.sh > run_time_bolt.sh
-chmod +x run_time_bolt.sh
-./run_time_bolt.sh > optimized_time.log 2>&1
 
-echo “before:”
-tail -1 original_time.log
-echo “after:”
-tail -1 optimized_time.log
-```
-得到
-```bash
-“before:”
-Done. Total time: 1167 ms (~1 s)
-“after:”
-Done. Total time: 1163 ms (~1 s)
-```
 
 ## 说明
 
@@ -184,3 +198,5 @@ Done. Total time: 1163 ms (~1 s)
 - `-outline-max-length=12`: 最大指令序列长度
 - `-outline-min-occurrences=2`: 最小出现次数
 
+## GitHub链接
+https://github.com/shen147258369/llvm-lab5.git
