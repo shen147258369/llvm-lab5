@@ -1,0 +1,45 @@
+# 构建目录
+build-lab5/
+**/build*/
+**/cmake-build-*/
+
+# 编译产物
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.bolt
+*.log
+
+# 测试输出
+output/
+output_*.txt
+output_*.enc
+output_*.asc
+output_*.mp3
+output_*.ps
+*.enc
+*.asc
+
+# 临时文件
+*.swp
+*.swo
+*~
+.DS_Store
+
+# IDE 文件
+.vscode/
+.idea/
+*.code-workspace
+
+# 日志文件
+*.log
+optimized_time.log
+original_time.log
+
+# 其他
+*.tmp
+*.bak
+
